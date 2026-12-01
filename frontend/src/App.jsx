@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import BrainDumpInput from './components/braindumpinput.jsx';
 
 export default function App() {
   // Example initial thought for demonstration purposes
@@ -69,6 +70,8 @@ export default function App() {
           </div>
         ))}
       </section>
+
+      <BrainDumpInput handleCapture={handleCapture} />
     </main>
   )
 }
