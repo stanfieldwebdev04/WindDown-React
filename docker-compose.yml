@@ -1,8 +1,14 @@
 services:
-    db: # PostgreSQL container (framwork only)
+    db: # PostgreSQL container 
         image: postgres:17-alpine
         container_name: winddown_db
-        entrypoint: ["tail", "-f", "/dev/null"]
+        restart: always
+        environment:
+            POSTGRES_USER: winddown_user
+            POSTGRES_PASSWORD: winddown_password
+            POSTGRES_DB: winddown_db
+        ports:
+            - "5432:5432"
         volumes:
             - pgdata:/var/lib/postgresql/data
         networks:
@@ -11,16 +17,24 @@ services:
     backend: # Node.js container (framwork only)
         build: ./backend
         container_name: winddown-backend
+        restart: unless-stopped
         ports: 
             - "5000:5000"
         volumes:
             - ./backend:/app
+            - /app/node_modules
+        depends_on:
+            - db
         networks: 
             - winddown-net
+            - nginx_server
 
     frontend: # Active frontend container with React + Vite dev server
         build: ./frontend
         container_name: winddown-frontend
+        stdin_open: true
+        restart: unless-stopped
+        tty: true
         ports:
             - "5173:5173"
         volumes:
@@ -28,10 +42,14 @@ services:
             - /app/node_modules # Prevents host folder from overwriting container modules
         networks: 
             - winddown-net
+            - nginx_server
 
 networks: 
     winddown-net:
         driver: bridge
+    nginx_server:
+        external: true
+        name: nginx-server_default
 
 volumes:
     pgdata:
