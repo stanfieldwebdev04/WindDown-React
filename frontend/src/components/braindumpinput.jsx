@@ -21,9 +21,6 @@ export default function BrainDumpInput() {
   return (
       
       <section className={`brain-dump-input ${isOpen ? 'open' : 'closed'}`} id="brain-dump-input">
-        <button type="button" className="brain-dump-toggle" onClick={() => setIsOpen((prev) => !prev)}>
-          <img src="/up-arrow-icon.svg" alt="Toggle Brain Dump" />
-        </button>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
