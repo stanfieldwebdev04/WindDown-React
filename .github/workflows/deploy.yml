@@ -1,0 +1,57 @@
+name: Build, Test, and Deploy WindDown
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-and-build:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check Frontend (Install, Lint & Production Build)
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run lint --if-present
+          npm run build
+
+      - name: Check Backend (Install, Prisma Validate & Tests)
+        working-directory: ./backend
+        run: |
+          npm ci
+          npx prisma validate
+          npm test --if-present
+
+  deploy:
+    needs: test-and-build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: self-hosted
+    steps:
+      - name: Pull latest code in project directory
+        working-directory: /home/echlipse04/nginx-server/WindDown-React
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+
+      - name: Rebuild and restart app containers
+        working-directory: /home/echlipse04/nginx-server/WindDown-React
+        run: |
+          docker compose build backend frontend
+          docker compose up -d --no-deps backend frontend
+
+      - name: Reload Nginx to refresh container IPs
+        run: docker exec nginx_web nginx -s reload
+
+      - name: Clean up unused Docker images
+        run: docker image prune -f
+
