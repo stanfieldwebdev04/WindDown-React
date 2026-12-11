@@ -26,13 +26,12 @@ export default function Home() {
     setThoughts(thoughts.filter((item) => item.id !== idToRemove));
   };
 
-  const [username, setUsername] = useState('User');
 
   return (
     <div className="app-main" >
       <header className="app-header">
         <h1>WindDown</h1>
-        <p>Welcome, {username}. What interest awaits your self-indulgement?</p>
+        <p>Welcome, User.</p>
       </header>
 
       <section
