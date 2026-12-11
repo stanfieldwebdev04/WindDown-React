@@ -15,7 +15,6 @@ export default function Home() {
 
     setThoughts([newThought, ...thoughts]);
     setInputText('');
-  };
 
   const handleDelete = (idToRemove) => {
     setThoughts(thoughts.filter((item) => item.id !== idToRemove));
@@ -56,4 +55,5 @@ export default function Home() {
         ))}
       </section>
     </div>
-  )
+  );
+}
