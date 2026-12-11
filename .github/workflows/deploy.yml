@@ -23,7 +23,7 @@ jobs:
       - name: Run Prisma migrations & regenerate client
         working-directory: /home/echlipse04/nginx-server/WindDown-React
         run: |
-          docker compose exec -T backend npx prisma generate
+          docker compose exec -T backend npx prisma contract emit
           docker compose exec -T backend npx prisma migrate deploy
 
       - name: Reload Nginx to refresh container IPs
