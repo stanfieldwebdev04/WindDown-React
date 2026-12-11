@@ -20,12 +20,6 @@ jobs:
           docker compose build backend frontend
           docker compose up -d --no-deps backend frontend
 
-      - name: Run Prisma migrations & regenerate client
-        working-directory: /home/echlipse04/nginx-server/WindDown-React
-        run: |
-          docker compose exec -T backend npx prisma contract emit
-          docker compose exec -T backend npx prisma migrate deploy
-
       - name: Reload Nginx to refresh container IPs
         run: docker exec nginx_web nginx -s reload
 
