@@ -11,15 +11,6 @@ export default function Home() {
 
       <section
         className="thoughts-list"
-        style={{
-          backgroundColor: thoughts.length === 0
-            ? 'var(--bg-main)'
-            : '',
-
-          border: thoughts.length === 0
-          ? '1px solid var(--border-color)'
-          : 'none',
-        }}
       >
         <p>No thoughts yet.</p>
       </section>
