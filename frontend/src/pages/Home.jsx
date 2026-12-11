@@ -21,6 +21,7 @@ export default function Home() {
           : 'none',
         }}
       >
+        <p>No thoughts yet.</p>
       </section>
     </div>
   );
