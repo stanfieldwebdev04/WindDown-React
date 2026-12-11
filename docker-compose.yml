@@ -18,6 +18,8 @@ services:
         build: ./backend
         container_name: winddown-backend
         restart: unless-stopped
+        environment:
+            DATABASE_URL: postgresql://winddown_user:winddown_password@db:5432/winddown_db
         ports: 
             - "5000:5000"
         volumes:

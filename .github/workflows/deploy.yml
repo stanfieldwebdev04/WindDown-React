@@ -9,6 +9,22 @@ on:
 jobs:
   test-and-build:
     runs-on: self-hosted
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: winddown_user
+          POSTGRES_PASSWORD: winddown_password
+          POSTGRES_DB: winddown_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U winddown_user -d winddown_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://winddown_user:winddown_password@127.0.0.1:5432/winddown_db
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -29,6 +45,8 @@ jobs:
         working-directory: ./backend
         run: |
           npm ci
+          npx prisma generate
+          npx prisma db push
           npx prisma validate
           npm test --if-present
 
