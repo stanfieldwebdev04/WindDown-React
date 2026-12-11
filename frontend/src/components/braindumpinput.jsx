@@ -11,17 +11,11 @@ export default function BrainDumpInput() {
     e.preventDefault();
     if (!text.trim()) return;
 
-    if(onSubmit) {
-      onSubmit(text);
-    }
-    setText('');
-  
-    }
 
   return (
       
       <section className={`brain-dump-input ${isOpen ? 'open' : 'closed'}`} id="brain-dump-input">
-        <form onSubmit={handleSubmit}>
+        <form>
           <input
             type="text"
             placeholder="Got something on your mind?"
@@ -33,3 +27,4 @@ export default function BrainDumpInput() {
       </section>
   );
 };
+}
