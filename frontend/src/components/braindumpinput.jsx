@@ -2,16 +2,6 @@ import './braindump.css';
 import { useState } from 'react';
 
 export default function BrainDumpInput() {
-  const [content, setContent] = useState('');
-
-  const [isOpen, setIsOpen] = useState(true);
-  const [text, setText] = useState('');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!text.trim()) return;
-
-
   return (
       
       <section className={`brain-dump-input ${isOpen ? 'open' : 'closed'}`} id="brain-dump-input">
@@ -27,4 +17,3 @@ export default function BrainDumpInput() {
       </section>
   );
 };
-}

@@ -1,20 +1,15 @@
 import { useState } from 'react';
-import Navbar from '../components/navbar.jsx';
+
 
 export default function Home() {
 
   const [inputText, setInputText] = useState('');
-  const [selectedTag, setSelectedTag] = useState('hyperfocus');
   const [thoughts, setThoughts] = useState([]);
-
-  const handleCapture = (e) => {
-    e.preventDefault();
-    if(!inputText.trim()) return;
 
     const newThought = {
       id: Date.now(), // Temp unique ID until Postgres generates real SERIAL IDs
       content: inputText.trim(),
-      tag: selectedTag,
+      tag: 'hyperfocus',
       createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
 
