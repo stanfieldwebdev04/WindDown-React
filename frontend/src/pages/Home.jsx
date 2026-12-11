@@ -1,24 +1,5 @@
-import { useState } from 'react';
-
 
 export default function Home() {
-
-  const [inputText, setInputText] = useState('');
-  const [thoughts, setThoughts] = useState([]);
-
-    const newThought = {
-      id: Date.now(), // Temp unique ID until Postgres generates real SERIAL IDs
-      content: inputText.trim(),
-      tag: 'hyperfocus',
-      createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
-
-    setThoughts([newThought, ...thoughts]);
-    setInputText('');
-
-  const handleDelete = (idToRemove) => {
-    setThoughts(thoughts.filter((item) => item.id !== idToRemove));
-  };
 
 
   return (
@@ -40,19 +21,6 @@ export default function Home() {
           : 'none',
         }}
       >
-        {thoughts.map((thought) => (
-          <div key={thought.id} className="thought-card">
-            <div className="thought-card-header">
-              <span className={`thought-tag ${thought.tag}`}>{thought.tag}</span>
-              <span className="thought-timestamp">{thought.createdAt}</span>
-            </div>
-            <p>{thought.content}</p>
-            <div className="thought-card-actions">
-              <button className="delete-btn" onClick={() => handleDelete(thought.id)}>Delete</button>
-              <button className="edit-btn">Edit</button>
-            </div>
-          </div>
-        ))}
       </section>
     </div>
   );
