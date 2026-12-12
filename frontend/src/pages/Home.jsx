@@ -12,6 +12,7 @@ export default function Home() {
       <section
         className="thoughts-list"
       >
+        <p>No thoughts yet.</p>
       </section>
     </div>
   );
