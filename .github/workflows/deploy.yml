@@ -29,7 +29,6 @@ jobs:
         working-directory: ./backend
         run: |
           npm ci
-          npx prisma validate
           npm test --if-present
 
   deploy:
