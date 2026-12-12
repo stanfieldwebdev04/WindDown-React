@@ -27,6 +27,8 @@ jobs:
 
       - name: Check Backend (Install, Prisma Validate & Tests)
         working-directory: ./backend
+        env:
+          DATABASE_URL: postgresql://winddown_user:winddown_password@127.0.0.1:5432/winddown_db?schema=public
         run: |
           npm ci
           npx prisma validate
