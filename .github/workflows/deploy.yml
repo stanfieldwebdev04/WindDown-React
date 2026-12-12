@@ -27,6 +27,8 @@ jobs:
 
       - name: Check Backend (Install, Prisma Validate & Tests)
         working-directory: ./backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           npm ci
           npx prisma validate
@@ -54,4 +56,3 @@ jobs:
 
       - name: Clean up unused Docker images
         run: docker image prune -f
-
